@@ -1,7 +1,7 @@
 {
   "appName": "Clock Plus",
   "executableName": "ClockPlus",
-  "bundleId": "com.example.clockplus",
+  "bundleId": "nl.majikan.clockplus",
   "version": "0.1.0",
   "minimumMacOS": "13.0",
   "repository": "joohann/ClockPlus",
