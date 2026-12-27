@@ -116,3 +116,7 @@ Resources/cities.json  well-known cities and aliases for the search
 Sources/             the app (AppKit)
 scripts/             build, package, release, i18n, keys, signing
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).
