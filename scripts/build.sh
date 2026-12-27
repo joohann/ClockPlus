@@ -62,7 +62,10 @@ if [[ -n "$PUBLIC_KEY" ]]; then
   <key>SUPublicEDKey</key><string>$PUBLIC_KEY</string>
   <key>SUEnableAutomaticChecks</key><true/>
   <key>SURequireSignedFeed</key><true/>
+  <key>SURequireFeedBundleIdentifier</key><true/>
   <key>SUVerifyUpdateBeforeExtraction</key><true/>
+  <key>SUAllowsPackageUpdates</key><false/>
+  <key>SUAllowsKeyRotationBeforeExtraction</key><false/>
   <key>SUAutomaticallyUpdate</key><false/>
   <key>SUScheduledCheckInterval</key><integer>$(cfg update.checkSeconds)</integer>"
 else

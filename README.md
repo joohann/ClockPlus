@@ -1,14 +1,16 @@
 # Clock Plus
 
-A small native macOS menu bar app that replaces the system clock. The menu bar shows the local date and time, like the macOS clock (`Sat 21 Nov 21:45:03`). Click it for the times in your other time zones. No Dock icon, no main window.
+A small native macOS menu bar app for your other time zones. Click the clock for their times. Clock Plus can show its own clock, like the macOS one (`Sat 21 Nov 21:45:03`), or open from a click on the time of the macOS clock. No Dock icon; everything else is in a settings window.
 
 ## Features
 
 - **Menu bar clock** with fixed-width digits, so the text never shifts. It ticks exactly on the second (or the minute with seconds off) and keeps running while a menu is open.
 - **Time zones** in a native menu: city and time, right-aligned. Hover a city for the full date, the IANA zone, its abbreviation and UTC offset, and the difference with your local time.
-- **Tomorrow and yesterday** next to a city that is already a day ahead or still a day behind (Settings › Show Day).
+- **Tomorrow and yesterday** next to a city that is already a day ahead or still a day behind (Settings › General).
 - **Add Time Zone** panel: search all IANA zones plus well-known cities and aliases ("New York", "NYC", "Bali", "Bombay"), regardless of case or accents. Enter adds, Esc cancels.
-- **Order, rename, remove** under Settings › Time Zones. Zones are stored by IANA id, so daylight saving time is always right.
+- **Order, rename, remove** in Settings › Time Zones: drag to reorder, double-click to rename. Zones are stored by IANA id, so daylight saving time is always right.
+- **First-run setup**: language, time zones, and how to open Clock Plus.
+- **Settings window** with General, Time Zones and Updates; also opened by ⌥-clicking the time, by clicking the Clock Plus icon, or by opening Clock Plus again from Spotlight or Applications.
 - **11 languages**, switched in the app without a restart.
 - **Updates** through [Sparkle](https://sparkle-project.org), checked automatically.
 - Light and dark follow the system.
@@ -25,17 +27,19 @@ The menu:
 Jakarta                  03:45
 New York                 15:45
 ──────────────────────────────
-Settings                     ▸   Show Seconds · Show Date · 24-Hour Time · Show Day
-                                 Time Zones ▸ · Language ▸
-                                 Open via System Clock · Check for Updates…
+Settings…
 ──────────────────────────────
 Quit Clock Plus
 ```
+
+Settings… opens the settings window: General (how to open Clock Plus, clock format, language, open at login, quit), Time Zones (order, rename, add, remove) and Updates.
 
 An app cannot place itself to the right of the macOS clock or take it over. Two ways to use Clock Plus:
 
 - **Its own clock** (default): Clock Plus shows the date and time. Hold ⌘ and drag it next to Control Centre once; macOS remembers the spot.
 - **Open via System Clock** (Settings): keep the macOS clock and click its *time* to open Clock Plus. A click on the *date* still opens Notification Center. Clock Plus then shows a small clock-with-plus icon as a fallback. This works with a nearly invisible window over the time of the macOS clock, on every screen, left out of full-screen apps and of a menu bar that hides itself. macOS does not tell apps where its clock is, so Clock Plus works it out from the clock's own settings; if the area is off on your Mac, see the click area settings below.
+
+**Hidden Bar.** Hidden Bar (a menu bar manager) catches clicks on the macOS clock while its bar is collapsed: it expands, repeats the click and comes to the front, which closes an ordinary menu. When Hidden Bar runs, Clock Plus shows its menu in a panel that stays open (default), or opens the ordinary menu once Hidden Bar is done (Settings › General › Hidden Bar). Clicks posted by another app never open anything.
 
 ## Settings storage
 

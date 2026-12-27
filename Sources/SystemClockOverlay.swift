@@ -79,7 +79,24 @@ final class ClickAreaView: NSView {
 
     override func acceptsFirstMouse(for event: NSEvent?) -> Bool { true }
 
-    override func mouseDown(with event: NSEvent) { onMouseDown(self) }
+    override func mouseDown(with event: NSEvent) {
+        // Hidden Bar repeats clicks on the clock; only the user's own click opens anything.
+        guard Self.isFromUser(event) else {
+            Log.app.debug("Ignored a click sent by another app (pid \(Self.sourcePID(event), privacy: .public))")
+            return
+        }
+        onMouseDown(self)
+    }
+
+    /// A click from the hardware (source pid 0) or from Clock Plus itself, not one another app posted.
+    static func isFromUser(_ event: NSEvent) -> Bool {
+        let pid = sourcePID(event)
+        return pid == 0 || pid == Int64(getpid())
+    }
+
+    static func sourcePID(_ event: NSEvent) -> Int64 {
+        event.cgEvent?.getIntegerValueField(.eventSourceUnixProcessID) ?? 0
+    }
 
     override func draw(_ dirtyRect: NSRect) {
         // Fully transparent pixels let clicks through, so the area keeps a trace of colour.

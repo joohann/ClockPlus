@@ -52,8 +52,8 @@ final class MenuBuilder: NSObject, NSMenuDelegate {
     // MARK: NSMenuDelegate
 
     func menuNeedsUpdate(_ menu: NSMenu) { rebuild(menu) }
-    func menuWillOpen(_ menu: NSMenu) { isOpen = true }
-    func menuDidClose(_ menu: NSMenu) { isOpen = false }
+    func menuWillOpen(_ menu: NSMenu) { isOpen = true; Log.app.debug("Menu opened at \(ProcessInfo.processInfo.systemUptime, privacy: .public)") }
+    func menuDidClose(_ menu: NSMenu) { isOpen = false; Log.app.debug("Menu closed at \(ProcessInfo.processInfo.systemUptime, privacy: .public)") }
 
     // MARK: Menu
 

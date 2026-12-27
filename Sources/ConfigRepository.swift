@@ -20,6 +20,7 @@ final class UserDefaultsConfigRepository: ConfigRepository {
         static let showClickArea = "showClickArea"
         static let systemClockInset = "systemClockInset"
         static let setupCompleted = "setupCompleted"
+        static let hiddenBarMode = "hiddenBarMode"
     }
 
     private let defaults: UserDefaults
@@ -39,6 +40,7 @@ final class UserDefaultsConfigRepository: ConfigRepository {
         settings.showClickArea = bool(Key.showClickArea, d.showClickArea)
         settings.systemClockInset = defaults.object(forKey: Key.systemClockInset) as? Double ?? d.systemClockInset
         settings.setupCompleted = bool(Key.setupCompleted, d.setupCompleted)
+        settings.hiddenBarMode = defaults.string(forKey: Key.hiddenBarMode).flatMap(HiddenBarMode.init(rawValue:)) ?? d.hiddenBarMode
 
         let stored = defaults.array(forKey: Key.zones) as? [[String: String]] ?? []
         let zones = stored.compactMap { entry -> Zone? in
@@ -62,6 +64,7 @@ final class UserDefaultsConfigRepository: ConfigRepository {
         defaults.set(s.showClickArea, forKey: Key.showClickArea)
         defaults.set(s.systemClockInset, forKey: Key.systemClockInset)
         defaults.set(s.setupCompleted, forKey: Key.setupCompleted)
+        defaults.set(s.hiddenBarMode.rawValue, forKey: Key.hiddenBarMode)
         defaults.set(document.zones.map { zone -> [String: String] in
             var entry = ["timeZone": zone.timeZone]
             if let name = zone.name { entry["name"] = name }

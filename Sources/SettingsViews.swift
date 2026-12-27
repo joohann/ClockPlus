@@ -26,6 +26,20 @@ struct GeneralSettingsView: View {
                 Toggle(model.t("settings.showSeconds"), isOn: model.binding(\.showSeconds)).disabled(viaSystemClock)
                 Toggle(model.t("settings.showDate"), isOn: model.binding(\.showDate)).disabled(viaSystemClock)
             }
+            if viaSystemClock && model.hiddenBarRunning {
+                Section(model.t("general.hiddenBarSection")) {
+                    Picker(model.t("general.hiddenBarSection"), selection: model.hiddenBarMode) {
+                        Text(model.t("general.hiddenBarPanel")).tag(HiddenBarMode.panel)
+                        Text(model.t("general.hiddenBarWait")).tag(HiddenBarMode.wait)
+                    }
+                    .pickerStyle(.radioGroup)
+                    .labelsHidden()
+                    Text(model.t("general.hiddenBarHint", app))
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
             Section {
                 Toggle(model.t("settings.use24Hour"), isOn: model.binding(\.use24Hour))
                 Toggle(model.t("settings.showDay"), isOn: model.binding(\.showDay))

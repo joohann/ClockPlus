@@ -20,10 +20,14 @@ final class AppController: MenuActions, SettingsActions {
     private var addPanel: AddZonePanelController?
     private var setupWindow: SetupWindowController?
     private var formatter: ClockFormatting
+    private let hiddenBar: HiddenBarMonitor
+    private let menuPanel = MenuPanelController()
+    private var waitingForHiddenBar = false
 
     init(store: ConfigStore, zones: ZoneStore, renamer: ZoneRenaming, search: TimeZoneSearch,
          catalog: LanguageCatalog, localizer: Localizer, statusItem: StatusItemController, ticker: ClockTicker,
-         menuBuilder: MenuBuilder, overlay: SystemClockOverlay, settingsModel: SettingsModel) {
+         menuBuilder: MenuBuilder, overlay: SystemClockOverlay, settingsModel: SettingsModel, hiddenBar: HiddenBarMonitor) {
+        self.hiddenBar = hiddenBar
         self.store = store
         self.zones = zones
         self.renamer = renamer
@@ -64,14 +68,55 @@ final class AppController: MenuActions, SettingsActions {
     }
 
     /// A click on the time of the macOS clock: the zones menu, or settings with ⌥.
+    /// While Hidden Bar runs, a real menu is closed by its work, so the panel or the wait is used.
     private func systemClockClicked(_ area: ClickAreaView) {
         if NSEvent.modifierFlags.contains(.option) {
             showSettings()
             return
         }
+        guard hiddenBar.isRunning else {
+            showMenu(below: area)
+            return
+        }
+        switch store.document.settings.hiddenBarMode {
+        case .panel: togglePanel(below: area)
+        case .wait: showMenuAfterHiddenBar(below: area)
+        }
+    }
+
+    private func showMenu(below area: ClickAreaView) {
         area.isHighlighted = true
         menuBuilder.popUp(below: area)   // returns when the menu closes
         area.isHighlighted = false
+    }
+
+    private func togglePanel(below area: ClickAreaView) {
+        if menuPanel.isOpen {
+            menuPanel.close()
+            return
+        }
+        guard let window = area.window else { return }
+        area.isHighlighted = true
+        menuPanel.onClose = { [weak area] in area?.isHighlighted = false }
+        menuPanel.show(below: window.frame) { [menuBuilder] in menuBuilder.makeMenu() }
+    }
+
+    /// Opens the real menu once Hidden Bar has expanded, repeated the click and come to the
+    /// front, so none of that closes it. Falls back after a moment if Hidden Bar does nothing.
+    private func showMenuAfterHiddenBar(below area: ClickAreaView) {
+        guard !waitingForHiddenBar else { return }
+        waitingForHiddenBar = true
+        area.isHighlighted = true
+        var opened = false
+        let open = { [weak self, weak area] in
+            guard !opened, let self, let area else { return }
+            opened = true
+            self.waitingForHiddenBar = false
+            self.hiddenBar.onActivate = nil
+            self.showMenu(below: area)
+        }
+        hiddenBar.onActivate = { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { open() } }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.6) { open() }
     }
 
     /// Also used when Clock Plus is opened again from Spotlight or the Applications folder.
@@ -110,6 +155,7 @@ final class AppController: MenuActions, SettingsActions {
             statusItem.show(formatter.menuBarText(for: date))
         }
         menuBuilder.refreshZoneRows(at: date)
+        menuPanel.refresh()
     }
 
     // MARK: MenuActions, SettingsActions

@@ -22,9 +22,12 @@ final class SettingsModel: ObservableObject {
     private let zoneStore: ZoneStore
     private let updater: UpdaterService
     private let loginItem: LoginItemManaging
+    private let hiddenBar: HiddenBarMonitor
 
     init(config: AppConfig, catalog: LanguageCatalog, localizer: Localizing, store: ConfigStore,
-         settings: SettingsStore, zones: ZoneStore, updater: UpdaterService, loginItem: LoginItemManaging) {
+         settings: SettingsStore, zones: ZoneStore, updater: UpdaterService, loginItem: LoginItemManaging,
+         hiddenBar: HiddenBarMonitor) {
+        self.hiddenBar = hiddenBar
         appName = config.appName
         version = config.version
         repository = config.repository
@@ -35,6 +38,7 @@ final class SettingsModel: ObservableObject {
         self.updater = updater
         self.loginItem = loginItem
         store.observe { [weak self] in self?.objectWillChange.send() }
+        hiddenBar.onChange = { [weak self] in self?.objectWillChange.send() }
     }
 
     func t(_ key: String, _ args: [String: String] = [:]) -> String { localizer.t(key, args) }
@@ -75,6 +79,14 @@ final class SettingsModel: ObservableObject {
     }
 
     func quit() { actions?.quit() }
+
+    // MARK: Hidden Bar
+
+    var hiddenBarRunning: Bool { hiddenBar.isRunning }
+
+    var hiddenBarMode: Binding<HiddenBarMode> {
+        Binding(get: { self.settings.hiddenBarMode }, set: { self.settingsStore.set(\.hiddenBarMode, $0) })
+    }
 
     // MARK: Time zones
 

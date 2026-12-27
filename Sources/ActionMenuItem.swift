@@ -15,4 +15,7 @@ final class ActionMenuItem: NSMenuItem {
     }
 
     @objc private func run() { handler() }
+
+    /// Runs the item's action, for the menu panel that shows this item outside a real menu.
+    func perform() { handler() }
 }

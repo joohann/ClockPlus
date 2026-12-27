@@ -14,6 +14,8 @@ struct Settings: Equatable {
     var showClickArea = false
     /// Points between the end of the system clock's time and the screen edge (defaults write only).
     var systemClockInset = 20.0
+    /// How the menu opens from the macOS clock while Hidden Bar runs.
+    var hiddenBarMode = HiddenBarMode.panel
     /// The first-run setup has been finished or closed; it is not shown again.
     var setupCompleted = false
 

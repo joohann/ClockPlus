@@ -31,6 +31,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         let localizer = Localizer(catalog: catalog, languageCode: catalog.resolve(chosen: store.document.settings.language))
         let settings = SettingsStore(store: store)
         let zones = ZoneStore(store: store)
+        let hiddenBar = HiddenBarMonitor()
 
         let controller = AppController(
             store: store,
@@ -46,7 +47,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             overlay: SystemClockOverlay(),
             settingsModel: SettingsModel(
                 config: config, catalog: catalog, localizer: localizer, store: store, settings: settings,
-                zones: zones, updater: config.updatesEnabled ? SparkleUpdater() : NoUpdates(), loginItem: LoginItem()))
+                zones: zones, updater: config.updatesEnabled ? SparkleUpdater() : NoUpdates(), loginItem: LoginItem(),
+                hiddenBar: hiddenBar),
+            hiddenBar: hiddenBar)
         controller.start()
         self.controller = controller
     }
