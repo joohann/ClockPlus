@@ -16,7 +16,7 @@
     "publicKey": "SwEiCufUdx9DzFoq9v9u0DvnxOtdp9M5I70a2bcksSw=",
     "keyAccount": "clockplus",
     "checkSeconds": 86400,
-    "sparkleVersion": "2.11.1",
-    "sparkleSha256": "d1ab0b72bb04127d1bc3c530a65521a69399149c772d18937e4b5a18a73ade98"
+    "sparkleVersion": "2.11.2",
+    "sparkleSha256": "5bf1bedbee125ed4de7fa2499969976ba5bd8e2a5bd0c2e3a6ad8757178ac528"
   }
 }
